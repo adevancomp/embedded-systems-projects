@@ -1,0 +1,15 @@
+common:
+  tags:
+    - cellular
+    - zbus
+    - smf
+  platform_allow:
+    - native_sim/native/64
+  integration_platforms:
+    - native_sim/native/64
+  timeout: 20
+tests:
+  network_first_connection.network: {}
+  network_first_connection.network.location:
+    extra_configs:
+      - CONFIG_APP_NETWORK_SET_GNSS_LOCATION=y

@@ -1,0 +1,11 @@
+tests:
+  network_ntn_first_connection.controller:
+    tags:
+      - gnss
+      - modem
+      - zbus
+      - smf
+    platform_allow:
+      - native_sim/native/64
+    integration_platforms:
+      - native_sim/native/64

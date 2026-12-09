@@ -1,0 +1,38 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	aliases {
+		led0 = &test_led1;
+		led1 = &test_led2;
+		led2 = &test_led3;
+		led3 = &test_led4;
+	};
+
+	test_gpio: test-gpio {
+		compatible = "zephyr,gpio-emul";
+		status = "okay";
+		gpio-controller;
+		#gpio-cells = <2>;
+		ngpios = <4>;
+	};
+
+	test-leds {
+		compatible = "gpio-leds";
+
+		test_led1: led_0 {
+			gpios = <&test_gpio 0 GPIO_ACTIVE_LOW>;
+		};
+
+		test_led2: led_1 {
+			gpios = <&test_gpio 1 GPIO_ACTIVE_HIGH>;
+		};
+		test_led3: led_2 {
+			gpios = <&test_gpio 2 GPIO_ACTIVE_LOW>;
+		};
+		test_led4: led_3 {
+			gpios = <&test_gpio 3 GPIO_ACTIVE_HIGH>;
+		};
+	};
+};

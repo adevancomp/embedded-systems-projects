@@ -1,0 +1,2 @@
+# Reuse application timing/stack parameters without its hardware prj.conf.
+rsource "../../Kconfig"

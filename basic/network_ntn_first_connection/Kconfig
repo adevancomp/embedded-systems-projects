@@ -1,0 +1,113 @@
+mainmenu "GNSS and GEO NTN first connection"
+source "Kconfig.zephyr"
+
+menu "GNSS and GEO NTN experiment"
+
+config APP_GNSS_TIMEOUT_SECONDS
+	int "Cold-start timeout (seconds)"
+	range 10 3600
+	default 300
+
+config APP_LOCATION_PROGRESS_INTERVAL_SECONDS
+	int "GNSS progress log interval (seconds)"
+	range 1 60
+	default 5
+
+config APP_LOCATION_STACK_SIZE
+	int "Location thread stack size"
+	range 2048 16384
+	default 4096
+
+config APP_LOCATION_THREAD_PRIORITY
+	int "Location thread priority"
+	range 0 14
+	default 5
+
+config APP_BUTTON_DEBOUNCE_MS
+	int "Button debounce (milliseconds)"
+	range 10 200
+	default 30
+
+config APP_LED_BLINK_INTERVAL_MS
+	int "LED toggle interval while searching (milliseconds)"
+	range 50 2000
+	default 500
+
+config APP_FIX_LED_DURATION_MS
+	int "GNSS fix indication before NTN (milliseconds)"
+	range 1 60000
+	default 5000
+
+config APP_SIM_READY_DELAY_MS
+	int "UICC startup delay before ICCID query (milliseconds)"
+	range 0 10000
+	default 500
+
+config APP_NTN_APN
+	string "IPv4 APN from the NTN SIM provider"
+	default "internet.m2mportal.de"
+	help
+	  Deutsche Telekom trial default. Monogoto normally uses data.mono.
+	  Confirm the APN and NTN activation in your SIM portal. Empty uses
+	  the network-assigned APN, explicitly clearing a previous custom APN.
+
+choice APP_NTN_GEO_BAND
+	prompt "GEO service band"
+	default APP_NTN_B255
+
+config APP_NTN_B255
+	bool "B255 L-band (Brazil / Skylo global deployment)"
+
+config APP_NTN_B256
+	bool "B256 S-band (Skylo Europe)"
+
+config APP_NTN_B23
+	bool "B23 S-band (Skylo North America)"
+
+endchoice
+
+config APP_NTN_BAND
+	int
+	default 255 if APP_NTN_B255
+	default 256 if APP_NTN_B256
+	default 23 if APP_NTN_B23
+
+config APP_NTN_PLMN
+	string "GEO provider PLMN (5 or 6 digits; empty = automatic)"
+	default "90198"
+	help
+	  90198 identifies Skylo. Override if the provider specifies another
+	  PLMN. Empty enables automatic NTN selection and may also select LEO
+	  networks permitted by the SIM; it does not guarantee a GEO service.
+
+config APP_NTN_ATTACH_TIMEOUT_SECONDS
+	int "Maximum duration of each NTN search (seconds)"
+	range 10 3600
+	default 300
+
+config APP_NTN_RETRY_DELAY_SECONDS
+	int "Pause after a search timeout (seconds)"
+	range 1 3600
+	default 60
+	help
+	  No suitable cell/searching does not immediately restart the radio.
+	  Let the modem search for the entire attach window, then pause before
+	  a new attempt. Registration rejection, SIM and configuration errors
+	  require button 1 after correcting the cause; no automatic retries.
+
+config APP_NTN_STATUS_INTERVAL_SECONDS
+	int "Registration and link diagnostic interval (seconds)"
+	range 1 60
+	default 5
+
+config APP_NTN_STACK_SIZE
+	int "NTN thread stack size"
+	range 4096 16384
+	default 6144
+
+config APP_NTN_THREAD_PRIORITY
+	int "NTN thread priority"
+	range 0 14
+	default 6
+
+endmenu

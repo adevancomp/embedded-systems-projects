@@ -1,0 +1,2 @@
+# Reuse the application's timing parameters, without its hardware prj.conf.
+rsource "../../Kconfig"

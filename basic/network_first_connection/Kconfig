@@ -1,0 +1,82 @@
+mainmenu "GNSS and first LTE-M connection PoC"
+
+source "Kconfig.zephyr"
+
+menu "GNSS and LTE-M application"
+
+config APP_GNSS_TIMEOUT_SECONDS
+	int "Cold-start acquisition timeout (seconds)"
+	range 10 3600
+	default 300
+
+config APP_LOCATION_PROGRESS_INTERVAL_SECONDS
+	int "GNSS progress logging interval (seconds)"
+	range 1 60
+	default 5
+
+config APP_LOCATION_STACK_SIZE
+	int "Location thread stack size"
+	range 2048 16384
+	default 4096
+
+config APP_LOCATION_THREAD_PRIORITY
+	int "Location thread priority"
+	range 0 14
+	default 5
+
+config APP_LED_BLINK_INTERVAL_MS
+	int "GNSS search LED toggle interval (milliseconds)"
+	range 50 2000
+	default 500
+
+config APP_BUTTON_DEBOUNCE_MS
+	int "Button debounce time (milliseconds)"
+	range 10 200
+	default 30
+
+config APP_FIX_LED_DURATION_MS
+	int "GNSS fix acquired LED duration (milliseconds)"
+	range 1 60000
+	default 5000
+
+config APP_NETWORK_LED_BLINK_INTERVAL_MS
+	int "LTE-M attach LED toggle interval (milliseconds)"
+	range 50 2000
+	default 250
+
+config APP_CONNECTED_LED_DURATION_MS
+	int "Connected LED duration (milliseconds)"
+	range 1 60000
+	default 5000
+
+config APP_NETWORK_TIMEOUT_SECONDS
+	int "LTE-M attach timeout (seconds)"
+	range 10 3600
+	default 300
+
+config APP_NETWORK_SET_GNSS_LOCATION
+	bool "Provide GNSS fix to modem using AT%LOCATION=2 before attach"
+	default n
+	help
+	  Send the valid GNSS fix received from main to the modem before
+	  starting registration. Includes WGS-84 coordinates, altitude,
+	  accuracy rounded up to integer meters and validity of 300 seconds.
+	  Requires modem firmware supporting AT%LOCATION. If enabled, a
+	  command error is reported to main and prevents this attach attempt.
+
+config APP_SIM_READY_DELAY_MS
+	int "UICC startup delay before the first ICCID query (milliseconds)"
+	range 0 10000
+	default 500
+
+config APP_NETWORK_STACK_SIZE
+	int "Network thread stack size"
+	range 2048 16384
+	default 4096
+
+config APP_NETWORK_THREAD_PRIORITY
+	int "Network thread priority"
+	range 0 14
+	default 6
+
+endmenu

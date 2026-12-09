@@ -1,0 +1,6 @@
+tests:
+  sample.network_ntn_first_connection.ntn:
+    platform_allow: native_sim/native/64
+    integration_platforms:
+      - native_sim/native/64
+    tags: [ntn, modem, zbus, smf]

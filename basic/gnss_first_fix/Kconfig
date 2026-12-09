@@ -1,0 +1,47 @@
+mainmenu "GNSS first-fix PoC"
+
+source "Kconfig.zephyr"
+
+menu "GNSS first-fix application"
+
+config APP_GNSS_TIMEOUT_SECONDS
+	int "Cold-start acquisition timeout (seconds)"
+	range 10 3600
+	default 300
+
+config APP_LOCATION_PROGRESS_INTERVAL_SECONDS
+	int "GNSS progress logging interval (seconds)"
+	range 1 60
+	default 5
+
+config APP_LOCATION_STACK_SIZE
+	int "Location thread stack size"
+	range 2048 16384
+	default 4096
+
+config APP_LOCATION_THREAD_PRIORITY
+	int "Location thread priority"
+	range 0 14
+	default 5
+
+config APP_BUTTON_DEBOUNCE_MS
+	int "Button debounce time (milliseconds)"
+	range 10 200
+	default 30
+
+config APP_LED_BLINK_INTERVAL_MS
+	int "Search LED toggle interval (milliseconds)"
+	range 50 2000
+	default 500
+
+config APP_FIX_LED_DURATION_MS
+	int "Fix acquired LED duration (milliseconds)"
+	range 1 60000
+	default 5000
+
+config APP_FIX_REPORT_INTERVAL_SECONDS
+	int "Cached fix reporting interval (seconds)"
+	range 1 3600
+	default 5
+
+endmenu

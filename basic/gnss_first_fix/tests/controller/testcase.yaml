@@ -1,0 +1,10 @@
+tests:
+  gnss_first_fix.controller:
+    tags:
+      - gnss
+      - zbus
+      - smf
+    platform_allow:
+      - native_sim/native/64
+    integration_platforms:
+      - native_sim/native/64
